@@ -1,0 +1,173 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.action-button {
+  display: inline-flex;
+  min-width: 6rem;
+  height: 3rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1.5rem;
+  border-radius: 14px;
+  background-color: #f31260;
+  color: #fff;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  white-space: nowrap;
+  text-decoration: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+.action-button:focus-visible,
+.minutes-field:focus-within {
+  outline: 2px solid #006fee;
+  outline-offset: 2px;
+}
+
+.action-button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.action-button:disabled {
+  opacity: 0.5;
+}
+
+.minutes-field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 50%;
+  padding: 0.625rem 0.75rem 0.75rem;
+  border-radius: 14px;
+  background-color: #f4f4f5;
+  box-shadow: 0 0 5px rgb(0 0 0 / 0.02), 0 2px 10px rgb(0 0 0 / 0.06), 0 0 1px rgb(0 0 0 / 0.3);
+  color: #000;
+  cursor: text;
+  transition: background-color 150ms ease;
+}
+
+.minutes-field-single {
+  height: 4rem;
+  justify-content: flex-end;
+}
+
+.minutes-field-control {
+  width: 100%;
+  background: transparent;
+  line-height: 1.5rem;
+  outline: none;
+}
+
+.minutes-field-label {
+  order: -1;
+  overflow: hidden;
+  color: #71717a;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  text-overflow: ellipsis;
+  transform-origin: left top;
+  transition: color 200ms ease-out, transform 200ms ease-out;
+}
+
+.minutes-field-single .minutes-field-label {
+  position: absolute;
+  inset: calc(50% - 0.75rem) 0.75rem auto;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.minutes-field:focus-within .minutes-field-label,
+.minutes-field-control:not(:placeholder-shown) + .minutes-field-label {
+  color: #52525b;
+  transform: scale(0.85);
+}
+
+.minutes-field-single:focus-within .minutes-field-label,
+.minutes-field-single .minutes-field-control:not(:placeholder-shown) + .minutes-field-label {
+  transform: translateY(-11px) scale(0.85);
+}
+
+.minutes-field-multiline .minutes-field-label {
+  padding-bottom: 0.125rem;
+}
+
+.minutes-field-multiline .minutes-field-control {
+  min-height: 4.5rem;
+  resize: none;
+  transition: height 100ms ease;
+}
+
+@media (hover: hover) {
+  .action-button:hover:not(:disabled) {
+    opacity: 0.8;
+  }
+
+  .minutes-field:hover:not(:focus-within) {
+    background-color: #e4e4e7;
+  }
+}
+
+.map-spinner {
+  position: relative;
+  display: block;
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.map-spinner::before,
+.map-spinner::after {
+  position: absolute;
+  inset: 0;
+  border: 3px solid transparent;
+  border-bottom-color: #006fee;
+  border-radius: 50%;
+  animation: map-spinner-spin 800ms ease infinite;
+  content: "";
+}
+
+.map-spinner::after {
+  border-style: dotted;
+  opacity: 0.75;
+  animation-timing-function: linear;
+}
+
+@keyframes map-spinner-spin {
+  to { transform: rotate(1turn); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .action-button,
+  .minutes-field,
+  .minutes-field-multiline .minutes-field-control,
+  .minutes-field-label {
+    transition: none;
+  }
+
+  .map-spinner::before,
+  .map-spinner::after {
+    animation: none;
+  }
+}
